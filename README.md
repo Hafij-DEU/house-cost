@@ -68,3 +68,9 @@ Every sync is a commit in the data repo, so every earlier version is in its
 history. To go back: open an old commit of `house-cost.json`, copy the raw
 file, paste it into Settings, Backup and tap Restore. The restored records
 count as new edits, so they win over later deletes on all phones.
+
+## Privacy
+
+Once a day the Android app tells the developer that one more device uses it: the app's version, the system and a
+code that changes every month. No name, file or address is stored, and nothing is sent on the first day.
+**Count this device** in the settings of the Android app turns it off.

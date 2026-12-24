@@ -129,11 +129,20 @@
           <input id="sCurrency" maxlength="4">
         </label>
       </div>
+      <div class="card form news-row">
+        <p><b data-i18n="news.title">What's new</b> · <span id="newsVer"></span></p>
+        <button type="button" id="newsBtn" data-i18n="news.open">Show</button>
+      </div>
       <!-- Android app only: update from the latest GitHub release -->
       <div id="upCard" class="card form hidden">
         <p><b data-i18n="up.title">App update</b> · <span id="upVer"></span></p>
         <p id="upMsg" class="muted"></p>
         <button type="button" id="upBtn" data-i18n="up.check">Check for updates</button>
+      </div>
+      <!-- Android app only: the count of devices -->
+      <div id="countCard" class="card form hidden">
+        <label class="check"><input type="checkbox" id="countOn"> <span data-i18n="count.title">Count this device</span></label>
+        <p class="muted" data-i18n="count.hint">Once a day, tells the developer that one more device uses this app. It sends the version, the system and a code that changes every month, no name and no entries.</p>
       </div>
       <div class="card form">
         <p class="muted" data-i18n="set.backupIntro">Backup text: copy it somewhere safe; paste it back to restore.</p>
@@ -344,9 +353,17 @@
     </form>
   </dialog>
 
+  <!-- What's new: opens once after an update -->
+  <dialog id="newsDlg">
+    <h3 data-i18n="news.title">What's new</h3>
+    <div id="newsList"></div>
+    <div class="dlg-actions"><button type="button" class="primary big" id="newsClose" data-i18n="news.close">Got it</button></div>
+  </dialog>
+
   <div id="toast" class="toast"></div>
 
   <script src="i18n.js"></script>
+  <script src="changelog.js"></script>
   <script src="logic.js"></script>
   <script src="gh-sync.js"></script>
   <script src="house-key.js"></script>

@@ -1661,6 +1661,11 @@
     upQuiet = false;
     renderUpdate();
   };
+  if (host && host.countDevice) {
+    $('countCard').classList.remove('hidden');
+    $('countOn').checked = host.countDevice();
+    $('countOn').addEventListener('change', e => host.setCountDevice(e.target.checked));
+  }
   if (host && host.checkUpdate) {
     $('upCard').classList.remove('hidden');
     $('upBtn').addEventListener('click', () => {
@@ -1702,6 +1707,48 @@
     render();
   });
 
+  // ---------- what's new ----------
+  const NEWS_KEY = 'housecost.news'; // {version, at}: the version whose What's new was shown, and when
+  const NEW_FOR = 3 * 24 * 3600 * 1000;
+  const newsVersion = HouseChangelog[0].version;
+  function newsSeen() {
+    try { return JSON.parse(localStorage.getItem(NEWS_KEY)) || {}; } catch (e) { return {}; }
+  }
+  function openNews() {
+    const age = Date.now() - (newsSeen().at || 0);
+    const tagged = age >= 0 && age < NEW_FOR;
+    $('newsList').textContent = '';
+    HouseChangelog.slice(0, 4).forEach((release, i) => {
+      const box = document.createElement('details');
+      box.className = 'news';
+      box.open = i === 0;
+      const head = document.createElement('summary');
+      const date = document.createElement('span');
+      date.textContent = new Date(release.date + 'T12:00').toLocaleDateString(L.locale, { day: 'numeric', month: 'short', year: 'numeric' });
+      head.append(T('news.version', { v: release.version }), date);
+      box.append(head);
+      for (const [kind, en, tr] of release.changes) {
+        const line = document.createElement('p');
+        const label = (cls, text) => { const el = document.createElement('i'); el.className = cls; el.textContent = text; line.append(el); };
+        if (i === 0 && tagged) label('tag', T('news.tag'));
+        label(kind, T('news.' + kind));
+        line.append(document.createElement('br'), L.lang === 'tr' ? tr : en);
+        box.append(line);
+      }
+      $('newsList').append(box);
+    });
+    $('newsDlg').showModal();
+  }
+  $('newsVer').textContent = newsVersion;
+  $('newsBtn').addEventListener('click', openNews);
+  $('newsClose').addEventListener('click', () => $('newsDlg').close());
+  /** Opens by itself once after an update; a new install, still without people, only stores its version. */
+  function newsAfterUpdate() {
+    if (newsSeen().version === newsVersion) return;
+    try { localStorage.setItem(NEWS_KEY, JSON.stringify({ version: newsVersion, at: Date.now() })); } catch (e) { return; }
+    if (state.people.length) openNews();
+  }
+
   // ---------- start ----------
   if ('serviceWorker' in navigator && location.protocol === 'https:' && !host) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -1709,6 +1756,7 @@
   applyLang();
   showTab(state.people.length < 2 ? 'people' : 'home');
   render();
+  newsAfterUpdate();
   if ((ghCfg() || {}).auto) syncNow(false);
   else offerUnlock();
 })();

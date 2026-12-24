@@ -36,6 +36,17 @@ final class Host {
         return BuildConfig.VERSION_NAME;
     }
 
+    /** Whether this device is counted (DeviceCount). */
+    @JavascriptInterface
+    public boolean countDevice() {
+        return DeviceCount.enabled(activity);
+    }
+
+    @JavascriptInterface
+    public void setCountDevice(boolean on) {
+        DeviceCount.setEnabled(activity, on);
+    }
+
     /** Looks up the latest GitHub release; the answer comes back through window.__houseUpdate. */
     @JavascriptInterface
     public void checkUpdate() {

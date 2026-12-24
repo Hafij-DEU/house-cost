@@ -360,6 +360,19 @@ dialog h3 { margin: 0 0 12px; font-size: 18px; }
 }
 .toast.show { opacity: 1; }
 
+/* ---------- what's new ---------- */
+.news-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.news-row p { margin: 0; }
+.news { border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; background: var(--bg); }
+.news summary { cursor: pointer; font-weight: 700; }
+.news summary span { float: right; font-weight: 400; font-size: 13px; color: var(--muted); }
+.news p { margin: 10px 0 0; font-size: 14px; line-height: 1.45; }
+.news i { font-style: normal; font-size: 11px; font-weight: 700; color: #fff; padding: 2px 7px; border-radius: 7px; margin-right: 5px; background: #1967D2; }
+.news i.new { background: #2E7D32; }
+.news i.fixed { background: #B45F06; }
+.news i.removed { background: #6E6E78; }
+.news i.tag { background: #E53935; }
+
 /* ---------- attachment viewer ---------- */
 .view-dlg { width: min(560px, calc(100vw - 24px)); }
 .view-head { align-items: center; margin-bottom: 10px; }

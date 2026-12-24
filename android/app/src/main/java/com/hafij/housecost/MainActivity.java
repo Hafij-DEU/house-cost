@@ -65,6 +65,7 @@ public class MainActivity extends Activity {
         setupEdgeToEdge(root);
         setupWebView();
         webView.loadUrl(START_URL);
+        DeviceCount.start(this);
     }
 
     /** System bars are drawn over spacer views sized from the window insets (edge-to-edge is enforced on API 35). */
